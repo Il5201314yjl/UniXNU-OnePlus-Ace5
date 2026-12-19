@@ -184,6 +184,10 @@ jobs:
           python3 tests/ios16_rebase.py reference
           cp profile/*.patch profile/*.sh dxb/patches/
           sed -i '' 's/ARCHS="x86_64 arm64e" VALID_ARCHS="x86_64 arm64e"/ARCHS="x86_64 arm64e arm64" VALID_ARCHS="x86_64 arm64e arm64"/' dxb/build.sh
+      - name: Adjust UFS expected capacity for 256GB variant
+        run: |
+          grep -rl 123801599 profile profile-source | xargs -r sed -i 's/123801599/61321215/g'
+          grep -rn EXPECTED_LAST_LBA profile-source | head -3
       - name: Select compatible Xcode and dependencies
         run: |
           set -euo pipefail
