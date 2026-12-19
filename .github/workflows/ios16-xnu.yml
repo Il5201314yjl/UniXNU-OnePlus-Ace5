@@ -187,7 +187,7 @@ jobs:
       - name: Adjust UFS expected capacity for 256GB variant
         run: |
           grep -rl 123801599 profile profile-source | xargs -r sed -i 's/123801599/61321215/g'
-          grep -rn EXPECTED_LAST_LBA profile-source | head -3
+          grep -rn EXPECTED_LAST_LBA profile 2>/dev/null | head -3 || true
       - name: Select compatible Xcode and dependencies
         run: |
           set -euo pipefail
