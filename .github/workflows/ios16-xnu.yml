@@ -186,8 +186,8 @@ jobs:
           sed -i '' 's/ARCHS="x86_64 arm64e" VALID_ARCHS="x86_64 arm64e"/ARCHS="x86_64 arm64e arm64" VALID_ARCHS="x86_64 arm64e arm64"/' dxb/build.sh
       - name: Adjust UFS expected capacity for 256GB variant
         run: |
-          grep -rl 123801599 profile profile-source | xargs -r sed -i 's/123801599/61321215/g'
-          grep -rn EXPECTED_LAST_LBA profile 2>/dev/null | head -3 || true
+          grep -rl 123801599 profile | xargs -r sed -i 's/123801599/61321215/g' || true
+          grep -rn 61321215 profile | head -3 || true
       - name: Select compatible Xcode and dependencies
         run: |
           set -euo pipefail
